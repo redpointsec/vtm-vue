@@ -1,9 +1,11 @@
 import { getRequestHeaders } from 'h3'
+import { requireAdmin } from '~/server/utils/auth'
 
 // VULN: Sensitive Data Exposure — exposes all environment variables and request headers
-// No authentication required (intentional for training)
+// Admin check enforced; bypass via JWT secret forgery (weak hardcoded secret)
 
 export default defineEventHandler(async (event) => {
+  await requireAdmin(event)
   const headers = getRequestHeaders(event)
 
   return {

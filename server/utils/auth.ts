@@ -64,3 +64,11 @@ export async function requireAuth(event: H3Event): Promise<AuthUser> {
   }
   return user
 }
+
+export async function requireAdmin(event: H3Event): Promise<AuthUser> {
+  const user = await requireAuth(event)
+  if (!user.isAdmin) {
+    throw createError({ statusCode: 403, message: 'Admin access required' })
+  }
+  return user
+}
